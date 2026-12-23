@@ -79,3 +79,65 @@
     -   Acesso GUI pelo IP definido
         -   usuário: admin
         -   senha: pfsense
+
+
+# Anotações de configurações do PfSense 2.9.0
+
+-   Rede das portas de sincronização e gerenciamento configurada somente com 4 IPs. Dos quais apenas 2 IPs são validos, pois os outros dois são IP da sub-rede e IP de broadcast
+
+    -   SYNC: 10.0.0.0 - 10.0.0.3 / 30 (255.255.255.252)
+
+    -   MGMT: 10.0.0.4 - 10.0.0.7 / 30 (255.255.255.252)
+
+
+
+*   Habilita a sincronização (High Availability) primeiro no backup depois no principal
+
+    -   XMLRPC Sync configura apenas no principal
+
+    -   Após a habilitar o High Availability, agora as configurações são realizadas no host principal
+
+
+
+-   Certificados
+
+    -   Gera o CA (autoridade certificadora) e o certificado
+
+        -   No certificado é definido os endereços de acesso
+
+            -   FQDN or Hostname para nomes DNS
+            -   IP Address para endereço de IP
+
+        -   A CA e o certificado é automaticamente replicado no box backup 
+        
+            -   No backup precisa apenas indicar o certificado no campo SSl/TLS certificate no Advanced -> Admin Access
+
+        -   No Debian, para utilizar o certificado no chrome, chromium ou comandos do terminal:
+
+            -   Copie o `.crt` para `/usr/local/share/ca-certificates/`
+
+            -   Atualize com `sudo update-ca-certificates` para o restante do sistema operacional confiar no certificado
+
+
+*   DNS
+
+    -   Definição do DNS em General Setup
+
+    -   Habilitar o Enable Forwarding Mode em Service -> DNS Resolver -> DNS Query Forwarding
+
+        -   Isso habilita o firewall a utilizar os DNS configurado em General Setup ou via DHCP
+
+        -   Ignora os Root Server (13 servidores raiz padrão da internet)
+
+
+-   Data e Horário
+
+    -   Configurar Timezone: América/Cuiabá 
+
+    -   Configurar o servidor NTP de pesquisa
+
+
+*   Configuração das VLANs sobre a Interface LAN
+
+    -   Interface LAN configurado com  IPv4 Configuration Type = none
+
