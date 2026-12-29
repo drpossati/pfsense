@@ -110,7 +110,7 @@
 
         -   A CA e o certificado é automaticamente replicado no box backup 
         
-            -   No backup precisa apenas indicar o certificado no campo SSl/TLS certificate no Advanced -> Admin Access
+            -   No backup precisa apenas indicar o certificado no campo SSl/TLS certificate no Advanced $\to$ Admin Access
 
         -   No Debian, para utilizar o certificado no chrome, chromium ou comandos do terminal:
 
@@ -140,4 +140,16 @@
 *   Configuração das VLANs sobre a Interface LAN
 
     -   Interface LAN configurado com  IPv4 Configuration Type = none
+
+        -   Os IPs ficarão somente sobre as VLANs
+
+    -   Interfaces $\to$ Assignments $\to$ VLANs
+
+        -   Criar as VLANs na interface correspondente
+
+    -   Interfaces $\to$ Assignments $\to$ Interface Assignments
+
+        -   Adicionar as VLANs e configurar os endereços IPs
+
+        -   A classe de IPs definidas aqui será distribuída no servidor DHCP.
 
